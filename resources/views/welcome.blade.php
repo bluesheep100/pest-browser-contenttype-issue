@@ -50,6 +50,7 @@
             @endif
         </header>
 
+        <span class="dark:text-white">{{ route('test-file-upload') }}</span>
         <form
             action="{{ route('test-file-upload') }}"
             enctype="multipart/form-data"
@@ -57,10 +58,13 @@
             class="flex flex-col"
         >
             @csrf
-            <input type="file" name="banner" class="bg-gray-100 dark:bg-white rounded p-2 mb-2">
+            <input type="file" name="banner" class="bg-gray-100 dark:bg-white rounded p-2 mb-2 {{ $errors->has('banner') ? 'border-2 border-red-500' : '' }}">
             <button id="submit-form" type="submit" class="rounded bg-green-600 text-white cursor-pointer">
                 Submit
             </button>
+            @error('banner')
+            <span class="text-red-500">{{ $errors->first('banner') }}</span>
+            @enderror
         </form>
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
